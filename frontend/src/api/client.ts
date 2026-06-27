@@ -80,7 +80,6 @@ export async function deleteTicket(
 }
 
 export async function verifyAdmin(username: string, password: string): Promise<boolean> {
-  // Try deleting a non-existent ticket — 404 means auth passed, 401/403 means it failed
   const res = await fetch(`${BASE_URL}/api/tickets/0`, {
     method: 'DELETE',
     headers: buildHeaders({ username, password }),
